@@ -3,65 +3,64 @@
 import { useEffect, useRef, useState } from 'react'
 
 export function AnimatedCounter({ end, duration = 2000, suffix = '+' }) {
-  const [count, setCount] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
-  const counterRef = useRef(null)
+    const [count, setCount] = useState(0)
+    const [isVisible, setIsVisible] = useState(false)
+    const counterRef = useRef(null)
 
-  useEffect(() => {
-    const counterNode = counterRef.current
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true)
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting && !isVisible) {
+                    setIsVisible(true)
+                }
+            },
+            { threshold: 0.1 }
+        )
+
+        if (counterRef.current) {
+            observer.observe(counterRef.current)
         }
-      },
-      { threshold: 0.1 },
-    )
 
-    if (counterNode) {
-      observer.observe(counterNode)
-    }
+        return () => {
+            if (counterRef.current) {
+                observer.unobserve(counterRef.current)
+            }
+        }
+    }, [isVisible])
 
-    return () => {
-      if (counterNode) {
-        observer.unobserve(counterNode)
-      }
-    }
-  }, [isVisible])
+    useEffect(() => {
+        if (!isVisible) return
 
-  useEffect(() => {
-    if (!isVisible) return
+        let startTime
+        let animationFrame
 
-    let startTime
-    let animationFrame
+        const animate = (currentTime) => {
+            if (!startTime) startTime = currentTime
+            const progress = Math.min((currentTime - startTime) / duration, 1)
+            
+            // Easing function for smooth animation
+            const easeOutQuart = 1 - Math.pow(1 - progress, 4)
+            
+            setCount(Math.floor(easeOutQuart * end))
 
-    const animate = (currentTime) => {
-      if (!startTime) startTime = currentTime
-      const progress = Math.min((currentTime - startTime) / duration, 1)
+            if (progress < 1) {
+                animationFrame = requestAnimationFrame(animate)
+            }
+        }
 
-      // Easing function for smooth animation
-      const easeOutQuart = 1 - Math.pow(1 - progress, 4)
-
-      setCount(Math.floor(easeOutQuart * end))
-
-      if (progress < 1) {
         animationFrame = requestAnimationFrame(animate)
-      }
-    }
 
-    animationFrame = requestAnimationFrame(animate)
+        return () => {
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame)
+            }
+        }
+    }, [isVisible, end, duration])
 
-    return () => {
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame)
-      }
-    }
-  }, [isVisible, end, duration])
-
-  return (
-    <span ref={counterRef}>
-      {count}
-      {suffix}
-    </span>
-  )
+    return (
+        <span ref={counterRef}>
+            {count}{suffix}
+        </span>
+    )
 }
+

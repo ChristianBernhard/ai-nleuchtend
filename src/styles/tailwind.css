@@ -2,39 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  ::selection {
-    background: rgba(37, 99, 235, 0.35);
-    color: inherit;
-  }
-}
-
 @layer utilities {
-  .ain-grid {
-    background-image: linear-gradient(
-        rgba(255, 255, 255, 0.035) 1px,
-        transparent 1px
-      ),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(to bottom, black, transparent 88%);
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0%);
+    @keyframes infinite-scroll {
+        from {
+            transform: translateX(0%);
+        }
+        to {
+            transform: translateX(-60%);
+        }
     }
-    to {
-      transform: translateX(-60%);
-    }
-  }
 
-  .animate-infinite-scroll {
-    animation: infinite-scroll 18s linear infinite;
-  }
+    .animate-infinite-scroll {
+        animation: infinite-scroll 18s linear infinite;
+    }
 }

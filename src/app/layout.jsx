@@ -1,62 +1,40 @@
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Inter, Lexend } from 'next/font/google'
 import clsx from 'clsx'
 
 import '@/styles/tailwind.css'
 
 export const metadata = {
-  metadataBase: new URL('https://www.ainleuchtend.de'),
   title: {
-    template: '%s · AInleuchtend',
-    default: 'AInleuchtend · Keynotes und Impulse über Artificial Intelligence',
+    template: '%s - AI-nleuchtend',
+    default: 'AI-nleuchtend - Wir machen Künstliche Intelligenz greifbar.',
   },
   description:
-    'High-impact Keynotes, Impulsvorträge und Executive Sessions über AI – mit Christian Nicolussi, Team Leader AI und M. Sc. Informatik.',
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    title: 'AInleuchtend · KI verstehen. Wandel gestalten.',
-    description:
-      'Keynotes, Impulsvorträge und Executive Sessions über Artificial Intelligence mit Christian Nicolussi.',
-    type: 'website',
-    locale: 'de_DE',
-    siteName: 'AInleuchtend',
-    url: '/',
-    images: [
-      {
-        url: '/speaking/tum-ai-strategy-keynote.jpg',
-        width: 1600,
-        height: 900,
-        alt: 'Christian Nicolussi – Where AI Meets the German Mittelstand',
-      },
-    ],
-  },
+    'Wir machen Künstliche Intelligenz greifbar.',
 }
 
-const sans = DM_Sans({
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-sans',
+  variable: '--font-inter',
 })
 
-const display = Cormorant_Garamond({
+const lexend = Lexend({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-display',
+  variable: '--font-lexend',
 })
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="de"
+      lang="en"
       className={clsx(
-        'h-full scroll-smooth bg-[#07111f] antialiased',
-        sans.variable,
-        display.variable,
+        'h-full scroll-smooth bg-white antialiased',
+        inter.variable,
+        lexend.variable,
       )}
     >
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="flex h-full flex-col">{children}</body>
     </html>
   )
 }
