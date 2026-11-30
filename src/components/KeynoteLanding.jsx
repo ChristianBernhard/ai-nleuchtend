@@ -139,7 +139,7 @@ function Hero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[63%_center] brightness-125 saturate-150"
+        className="object-cover object-[63%_15%] brightness-125 saturate-150"
       />
       <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,7,10,0.96)_0%,rgba(6,7,10,0.82)_32%,rgba(6,7,10,0.18)_48%,rgba(6,7,10,0.03)_64%,rgba(6,7,10,0.06)_100%)]" />
       <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(6,7,10,0.82)_0%,transparent_22%,rgba(6,7,10,0.12)_100%)]" />
@@ -710,7 +710,7 @@ function Footer() {
 
 export function KeynoteLanding() {
   return (
-    <>
+    <div className="overflow-x-hidden">
       <Header />
       <main>
         <Hero />
@@ -724,6 +724,6 @@ export function KeynoteLanding() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
