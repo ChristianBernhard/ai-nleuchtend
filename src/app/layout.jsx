@@ -10,12 +10,12 @@ export const metadata = {
     default: 'AInleuchtend · Keynotes und Impulse über Artificial Intelligence',
   },
   description:
-    'High-impact Keynotes, Impulsvorträge und Executive Sessions über AI – mit Christian Nicolussi, Team Leader AI und M. Sc. Informatik.',
+    'Keynotes, Impulsvorträge und Executive Sessions über Agentic AI, AI-Infrastruktur und die nächste Phase der Artificial Intelligence.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'AInleuchtend · KI verstehen. Wandel gestalten.',
+    title: 'AInleuchtend · Orientierung für die nächste Phase der AI.',
     description:
       'Keynotes, Impulsvorträge und Executive Sessions über Artificial Intelligence mit Christian Nicolussi.',
     type: 'website',
@@ -24,10 +24,10 @@ export const metadata = {
     url: '/',
     images: [
       {
-        url: '/speaking/tum-ai-strategy-keynote.jpg',
+        url: '/speaking/hero-keynote-stage.jpg',
         width: 1600,
         height: 900,
-        alt: 'Christian Nicolussi – Where AI Meets the German Mittelstand',
+        alt: 'Christian Nicolussi – Keynote Speaker für Artificial Intelligence',
       },
     ],
   },
@@ -41,8 +41,9 @@ const sans = DM_Sans({
 
 const display = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   display: 'swap',
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-display',
 })
 
@@ -51,7 +52,7 @@ export default function RootLayout({ children }) {
     <html
       lang="de"
       className={clsx(
-        'h-full scroll-smooth bg-[#07111f] antialiased',
+        'h-full scroll-smooth bg-[#0b0c0f] antialiased',
         sans.variable,
         display.variable,
       )}
