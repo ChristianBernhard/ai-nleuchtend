@@ -1,6 +1,13 @@
 import { SimpleHeader } from '@/components/SimpleHeader';
 import { SimpleFooter } from '@/components/SimpleFooter';
 import { Container } from '@/components/Container';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: 'Datenschutz',
+  description: 'Datenschutzerklärung von AInleuchtend gemäß DSGVO.',
+  path: '/dataprotection',
+});
 
 export default function DataProtection() {
   return (

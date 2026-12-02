@@ -9,13 +9,13 @@ const stageHighlights = [
     title: 'Physical AI: From Bits to Bots',
     meta: 'NVIDIA · Berlin',
     image: '/speaking/physical-ai-bits-to-bots.jpg',
-    href: 'https://www.christian-bernhard.com/about?role=cancom&chapter=keynotes',
+    href: 'https://www.christian-nicolussi.com/about?role=cancom&chapter=keynotes',
   },
   {
     title: 'Vom Prompt zur produktiven Organisation',
     meta: 'Opening Keynote · CANCOM Live · 5 Städte',
     image: '/speaking/cancom-live-ai-2026.jpg',
-    href: 'https://www.christian-bernhard.com/about?role=cancom&chapter=keynotes',
+    href: 'https://www.christian-nicolussi.com/about?role=cancom&chapter=keynotes',
   },
   {
     title: 'Where AI Meets the German Mittelstand',
@@ -481,7 +481,7 @@ function SpeakerProfile() {
             </div>
           </dl>
           <Link
-            href="https://www.christian-bernhard.com/speaking"
+            href="https://www.christian-nicolussi.com/speaking"
             target="_blank"
             rel="noopener noreferrer"
             className="border-white/35 mt-8 inline-flex border-b pb-1 text-sm font-semibold text-white transition hover:border-blue-400 hover:text-blue-300"
@@ -684,7 +684,7 @@ function Footer() {
             className="h-auto w-[10rem]"
           />
           <div className="text-white/45 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-            <Link href="https://www.christian-bernhard.com" target="_blank">
+            <Link href="https://www.christian-nicolussi.com" target="_blank">
               Portfolio
             </Link>
             <Link
